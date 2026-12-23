@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Vault — Prismatic Reverie</title>
+<link rel="icon" href="/mark.svg">
+<link rel="preload" as="image" href="/hero.webp">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M3 4h42L6 51h36L3 4ZM9 4l15 18L39 4M9 51l15-18 15 18M3 4l7 24-4 23M45 4l-7 24 4 23M15 11h18M15 45h18"/></svg><div>TIME VAULT<small>PRISMATIC REVERIE</small></div></div>
+<button id="sound" aria-label="Toggle sound" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span id="state">Sound off</span></button>
+<button id="edit" aria-label="Edit vault"><i data-lucide="pencil"></i><span>Edit vault</span></button>
+</header>
+<main>
+<div id="world">
+<div id="stage" class="covered"><div id="studio"></div><div id="auto"></div><div id="cover"></div></div>
+<div id="media"></div>
+<canvas id="dust"></canvas>
+<section><div class="eyebrow" id="chapter"></div><h1>Cars</h1>
+<div id="notes" aria-live="polite"><strong></strong><p></p></div>
+<button id="reveal"><b><i data-lucide="chevrons-down"></i></b><span>Scroll to reveal</span></button>
+</section>
+</div>
+<div class="pager"><button id="prev" aria-label="Previous favorite"><i data-lucide="arrow-left"></i></button><div><em>01</em><span id="total"> / 05</span></div><button id="next" aria-label="Next favorite"><i data-lucide="arrow-right"></i></button></div>
+</main>
+<nav aria-label="Vault chapters"></nav>
+<dialog><form>
+<div class="row"><h2>Edit vault</h2><button type="button" id="close" aria-label="Close"><i data-lucide="x"></i></button></div>
+<div class="row"><select aria-label="Chapter" id="category"></select><select aria-label="Favorite" id="rank"></select></div>
+<label>Name<input required maxlength="48" id="title"></label>
+<label>Key details<input required maxlength="86" id="spec"></label>
+<label>Personal note or description<textarea required maxlength="200" rows="3" id="why"></textarea></label>
+<label>Replace artwork<input type="file" accept="image/*" id="upload"></label>
+<div class="row"><img id="thumb" alt="Current artwork"><button type="button" id="reset">Restore original</button></div>
+<small id="msg">Saved in this browser on this device.</small>
+<button class="save">Save favorite</button>
+</form></dialog>
+<script type="module" src="/main.js"></script>
+</body></html>

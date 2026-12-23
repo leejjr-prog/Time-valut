@@ -15,7 +15,7 @@ With Node.js 22 installed, run `npm ci` and then `npm run dev -- --port 3000`. O
 
 ## Project
 
-The starting collection lives in `data.js`. Artwork is stored locally in `public`. The car cover uses a Three.js mesh with a CSS fallback. The vehicles use rendered studio images. The other chapters use perspective, clipping and GSAP to animate illustrated artwork. All artwork is illustrative.
+The starting collection lives in `src/data.js`. Artwork is stored locally in `public`. The car cover uses a Three.js mesh with a CSS fallback. The vehicles use rendered studio images. The other chapters use perspective, clipping and GSAP to animate illustrated artwork. All artwork is illustrative.
 
 With the server running on port 3000 and Chromium installed at /usr/bin/chromium, run `npm test` for navigation and editing checks. Run `node scratch/test.cjs` for WebGL and mobile captures.
 
@@ -23,6 +23,6 @@ With the server running on port 3000 and Chromium installed at /usr/bin/chromium
 
 [Open Time Vault](https://leejjr-prog.github.io/Time-valut/)
 
-Run `npm run build` and commit the updated `docs/` directory with each change. Pages serves that production output from `main` at `/docs`. Vite uses relative URLs so the site works under the repository path.
+Pages serves the root of `main`. Edit files in `src/` and `public/`, then run `npm run build` and commit both the updated `docs/` directory and generated root `index.html`. The root entry loads its assets from `docs/`, which can also be hosted independently.
 
 To check a deployed copy, run `VAULT_URL=https://leejjr-prog.github.io/Time-valut/ npm test` with Chromium installed.
