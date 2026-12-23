@@ -15,10 +15,11 @@ let c=0,r=0,item,target=0,progress={p:0},render3d,enabled=false,played=false,pos
 gsap.ticker.lagSmoothing(0)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const read=(a,b)=>JSON.parse(localStorage.getItem('timevault-personal-'+a+b))||favorites[a][b]
-const art=(a,b,it)=>it[3]||(a?'/art'+(a===5?8+b:(a-1)*5+b):'/car'+b)+'.webp'
+const base=new URL(import.meta.env.BASE_URL, document.baseURI).href
+const art=(a,b,it)=>it[3]||base+(a?'art'+(a===5?8+b:(a-1)*5+b):'car'+b)+'.webp'
 chapters.forEach((name,i)=>{
  let tab=document.createElement('button')
- tab.style.setProperty('--image','url(/card'+i+'.webp)')
+ tab.style.setProperty('--image','url('+base+'card'+i+'.webp)')
  tab.innerHTML='<i data-lucide="'+['car-front','swords','clapperboard','book-open','gamepad-2','book-marked'][i]+'"></i>'+name
  tab.onclick=()=>select(i,0)
  nav.append(tab)
@@ -29,7 +30,7 @@ createIcons({icons:{CarFront,Swords,Clapperboard,BookOpen,Gamepad2,BookMarked,Pe
 const last=()=>favorites[c].length-1
 const angles=Array.from({length:8},(_,i)=>{
  const image=new Image()
- image.src='/turn'+i+'.webp'
+ image.src=base+'turn'+i+'.webp'
  return image
 })
 function select(a,b,p=0,animate=true){

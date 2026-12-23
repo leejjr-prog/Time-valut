@@ -4,7 +4,7 @@ A personal collection of 25 favorites across Cars, Anime, Movies, Manga & Comics
 
 ## Run locally
 
-With Node.js 22 installed, run `npm ci` and then `npm run dev -- --port 3000`. Open http://localhost:3000. For static hosting at the root of a domain, run `npm run build` and serve the contents of `dist`.
+With Node.js 22 installed, run `npm ci` and then `npm run dev -- --port 3000`. Open http://localhost:3000. For static hosting, run `npm run build` and serve the contents of `docs`.
 
 ## Explore
 
@@ -18,3 +18,11 @@ With Node.js 22 installed, run `npm ci` and then `npm run dev -- --port 3000`. O
 The starting collection lives in `data.js`. Artwork is stored locally in `public`. The car cover uses a Three.js mesh with a CSS fallback. The vehicles use rendered studio images. The other chapters use perspective, clipping and GSAP to animate illustrated artwork. All artwork is illustrative.
 
 With the server running on port 3000 and Chromium installed at /usr/bin/chromium, run `npm test` for navigation and editing checks. Run `node scratch/test.cjs` for WebGL and mobile captures.
+
+## GitHub Pages
+
+[Open Time Vault](https://leejjr-prog.github.io/Time-valut/)
+
+Run `npm run build` and commit the updated `docs/` directory with each change. Pages serves that production output from `main` at `/docs`. Vite uses relative URLs so the site works under the repository path.
+
+To check a deployed copy, run `VAULT_URL=https://leejjr-prog.github.io/Time-valut/ npm test` with Chromium installed.

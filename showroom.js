@@ -13,7 +13,7 @@ export function showroom(stage,refresh){
  const veil=new T.Scene(), flat=new T.OrthographicCamera(-.5,.5,.5,-.5,.1,10)
  flat.position.z=2
  let ready=false
- const tex=new T.TextureLoader().load('/hero.webp',()=>{ready=true;refresh()})
+ const tex=new T.TextureLoader().load(import.meta.env.BASE_URL+'hero.webp',()=>{ready=true;refresh()})
  tex.colorSpace=T.SRGBColorSpace
  const geo=new T.PlaneGeometry(1,1,120,64)
  const pos=geo.attributes.position, original=pos.array.slice()

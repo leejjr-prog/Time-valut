@@ -5,7 +5,11 @@ try{
 const page=await browser.newPage({reducedMotion:'reduce',viewport:{width:1280,height:780}})
 page.setDefaultTimeout(7000)
 page.on('pageerror',console.log)
-await page.goto('http://localhost:3000')
+const url=process.env.VAULT_URL || 'http://localhost:3000/'
+const failures=[]
+page.on('response',res=>{if(res.status()>=400)failures.push(res.status()+' '+res.url())})
+page.on('pageerror',error=>failures.push(error.message))
+await page.goto(url)
 await page.click('#sound')
 assert.equal(await page.textContent('#state'),'Sound on')
 const seen=new Set(),counts=[5,5,3,5,5,2]
@@ -22,6 +26,7 @@ for(let i=0;i<6;i++){
  }
 }
 assert.equal(seen.size,25)
+assert.deepEqual(failures,[])
 console.log('25 passed')
 await page.click('#edit')
 await page.fill('#title','Personal sample')
